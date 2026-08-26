@@ -11,7 +11,7 @@ import java.io.Serializable;
 @Setter
 @Embeddable
 @EqualsAndHashCode
-public class TeamMembershipId implements Serializable {
+public final class TeamMembershipId implements Serializable {
     private Long teamId;
     private Long userId;
 }

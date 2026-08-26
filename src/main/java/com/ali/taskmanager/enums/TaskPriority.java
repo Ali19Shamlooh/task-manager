@@ -4,8 +4,8 @@ public enum TaskPriority {
 
     LOW,
 
-    MEDIUM,
+    MID,
 
-    HIGH
+    URGENT
 
 }

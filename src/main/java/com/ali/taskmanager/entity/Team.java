@@ -18,7 +18,7 @@ public class Team {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long teamId;
 
     @Column(length=100 , nullable=false)
     private String name;
@@ -28,14 +28,17 @@ public class Team {
 
     @Column(updatable = false, nullable = false)
     private LocalDateTime createdAt;
+
+    @OneToMany(mappedBy = "team",cascade = CascadeType.ALL)
+    private Set<TeamMembership> memberships= new HashSet<>();
+
+    @OneToMany(mappedBy = "team", cascade = CascadeType.ALL)
+    private Set<Project> projects = new HashSet<>();
+
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
+        teamId+=100;
     }
-
-    @OneToMany(mappedBy = "team", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<TeamMembership> memberships;
-
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Task> tasks = new HashSet<>();
 }

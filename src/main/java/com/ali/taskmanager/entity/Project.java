@@ -7,16 +7,17 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
-
+import java.util.UUID;
 @Entity
 @Table(name="projects")
 @Getter
 @Setter
 
 public class Project {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID projectId;
 
     @Column(nullable = false)
     private String name;
@@ -24,25 +25,28 @@ public class Project {
     @Column
     private String description;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "team_id", nullable = false)
     private Team team;
 
-
+    @Column(nullable = false)
     private LocalDateTime createdAt;
+
+    @Column
+    private LocalDateTime updatedAt;
+
+    @OneToMany(mappedBy = "project", cascade = CascadeType.ALL)
+    private Set<Task> tasks = new HashSet<>();
+
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = createdAt;
     }
 
-    private LocalDateTime updatedAt;
     @PreUpdate
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
-
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "project", orphanRemoval = true )
-    private Set<Task> tasks = new HashSet<>();
-
 }

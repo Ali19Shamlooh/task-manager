@@ -8,25 +8,23 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name="team_memberships")
-@EqualsAndHashCode
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
 
 public class TeamMembership {
     @EmbeddedId
-    private TeamMembershipId id = new TeamMembershipId();
+    private TeamMembershipId membershipId = new TeamMembershipId();
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("userId")
     @JoinColumn(name = "user_id")
+    @MapsId("userId")
     private User user;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("teamId")
     @JoinColumn(name = "team_id")
+    @MapsId("teamId")
     private Team team;
 
     @Column(nullable = false)
